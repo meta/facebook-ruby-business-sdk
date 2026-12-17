@@ -293,7 +293,14 @@ module FacebookAds
         self.request_context = context
         self.preference = preference.nil? ? FacebookAds::ServerSide::Preference.new : preference
         self.param_builder = ::ParamBuilder.new
-        self.param_builder.process_request_from_context(context)
+        request = if context.is_a?(::PlainDataObject)
+                    context
+                  else
+                    ::RequestContextAdaptor.extract(context)
+                  end
+        cookies = request.nil? ? nil : request.cookies
+        @request_fbp_cookie = cookies.nil? ? nil : cookies['_fbp']
+        self.param_builder.process_request_from_context(request)
         self
       end
 
@@ -489,6 +496,9 @@ module FacebookAds
       # values, gated by Preference. No-op when set_request_context was never
       # called. Idempotent: only fills fields that are currently empty, so the
       # caller's explicit values always take precedence regardless of call order.
+      # fbp is filled only from the request's own _fbp cookie: for a request
+      # without one, ParamBuilder creates a value for the caller to store as a
+      # cookie, and this SDK never sets cookies.
       def apply_param_builder_defaults
         return if param_builder.nil? || preference.nil?
 
@@ -500,7 +510,8 @@ module FacebookAds
         end
 
         builder_fbp = param_builder.get_fbp
-        if preference.is_fbp_allowed && (ud.fbp.nil? || ud.fbp.empty?) && !builder_fbp.nil? && !builder_fbp.empty?
+        if preference.is_fbp_allowed && (ud.fbp.nil? || ud.fbp.empty?) && !builder_fbp.nil? && !builder_fbp.empty? &&
+           request_fbp_cookie?(builder_fbp)
           ud.fbp = builder_fbp
         end
 
@@ -519,6 +530,17 @@ module FacebookAds
            !builder_referrer_url.nil? && !builder_referrer_url.empty?
           self.referrer_url = builder_referrer_url
         end
+      end
+
+      # Whether fbp is the request's _fbp cookie, as sent or with the
+      # appendix ParamBuilder adds to it.
+      def request_fbp_cookie?(fbp)
+        cookie = @request_fbp_cookie
+        return false unless cookie.is_a?(String) && !cookie.empty?
+        return true if fbp == cookie
+
+        prefix = "#{cookie}."
+        fbp.start_with?(prefix) && !fbp[prefix.length..-1].include?('.')
       end
 
     end

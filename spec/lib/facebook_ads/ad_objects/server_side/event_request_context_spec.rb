@@ -114,7 +114,7 @@ RSpec.describe 'FacebookAds::ServerSide::Event#set_request_context' do
         .and_return(stub_param_builder(fbp: 'fb.1.1700000000000.987654321'))
 
       event = FacebookAds::ServerSide::Event.new(event_name: 'PageView', event_time: 1700000011)
-      event.set_request_context({})
+      event.set_request_context({ 'HTTP_COOKIE' => '_fbp=fb.1.1700000000000.987654321' })
 
       payload = event.normalize
       expect(payload['user_data']['fbp']).to eq('fb.1.1700000000000.987654321')
@@ -353,6 +353,57 @@ RSpec.describe 'FacebookAds::ServerSide::Event#set_request_context' do
       expect(fbp).not_to be_nil, 'fbp should be auto-populated by ParamBuilder'
       expect(fbp).to start_with('fb.1.1700000000000.987654321'),
         "fbp should be extracted from the _fbp cookie, got: #{fbp.inspect}"
+    end
+
+    it 'populates fbp from a cookie that already has an appendix' do
+      env = real_env.merge('HTTP_COOKIE' => '_fbp=fb.1.1700000000000.987654321.BQ')
+      event = FacebookAds::ServerSide::Event.new(event_name: 'PageView', event_time: 1700000001)
+      event.set_request_context(env)
+      expect(event.normalize.dig('user_data', 'fbp')).to eq('fb.1.1700000000000.987654321.BQ')
+    end
+
+    it 'populates fbp from a PlainDataObject whose cookies are not a Hash' do
+      jar = Class.new do
+        def [](name)
+          { '_fbp' => 'fb.1.1700000000000.987654321' }[name]
+        end
+      end.new
+      request = ::PlainDataObject.new('shop.example.com', {}, jar)
+      event = FacebookAds::ServerSide::Event.new(event_name: 'PageView', event_time: 1700000001)
+      event.set_request_context(request)
+      expect(event.normalize.dig('user_data', 'fbp')).to start_with('fb.1.1700000000000.987654321')
+    end
+
+    it 'keeps an _fbp cookie that has an 8-character appendix as-is' do
+      # A cookie ParamBuilder created and the site stored on an earlier
+      # request. Its 8-character appendix marks it newly created, but the
+      # browser has it, so it is sent unchanged.
+      env = real_env.merge('HTTP_COOKIE' => '_fbp=fb.1.1700000000000.987654321.AQECAQMA')
+      event = FacebookAds::ServerSide::Event.new(event_name: 'PageView', event_time: 1700000004)
+      event.set_request_context(env)
+      expect(event.normalize.dig('user_data', 'fbp')).to eq('fb.1.1700000000000.987654321.AQECAQMA')
+    end
+
+    # ParamBuilder creates an _fbp when the request has no valid one and
+    # returns it for the caller to store. The SDK never sets cookies, so that
+    # value would reach Meta without reaching the browser.
+
+    it 'does not send an fbp created for a request without an _fbp cookie' do
+      env = real_env.merge('HTTP_COOKIE' => '_fbc=fb.1.1700000000000.AbCdEf12345')
+      event = FacebookAds::ServerSide::Event.new(event_name: 'PageView', event_time: 1700000002)
+      event.set_request_context(env)
+      ud = event.normalize['user_data']
+      expect(ud).not_to have_key('fbp')
+      expect(ud['fbc']).to start_with('fb.1.1700000000000.AbCdEf12345')
+    end
+
+    it 'does not send an fbp created to replace an invalid _fbp cookie' do
+      ['fb.1', 'fb.1.1700000000000', 'not-an-fbp'].each do |cookie|
+        env = real_env.merge('HTTP_COOKIE' => "_fbp=#{cookie}")
+        event = FacebookAds::ServerSide::Event.new(event_name: 'PageView', event_time: 1700000003)
+        event.set_request_context(env)
+        expect(event.normalize.fetch('user_data', {})).not_to have_key('fbp'), cookie
+      end
     end
 
     it 'auto-populates fbc from the _fbc cookie via the real builder' do
