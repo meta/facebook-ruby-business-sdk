@@ -11,6 +11,9 @@ module FacebookAds
 
       def deserialize(value, session = nil)
         value.is_a?(String) ? JSON.parse(value) : value
+      rescue JSON::ParserError
+        # Generic object fields may contain an ordinary string, such as a rule value.
+        value
       end
 
       def serialize(value)
