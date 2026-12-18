@@ -203,10 +203,10 @@ module FacebookAds
         params = get_params
         params[:data] = events.map(&:normalize)
         appsecret = FacebookAds.config.app_secret
-        access_token = FacebookAds.config.access_token
-        params[:access_token] = access_token
+        effective_access_token = self.access_token || FacebookAds.config.access_token
+        params[:access_token] = effective_access_token
         if appsecret
-          params[:appsecret_proof] = FacebookAds::ServerSide::HttpUtil.appsecret_proof(appsecret, access_token)
+          params[:appsecret_proof] = FacebookAds::ServerSide::HttpUtil.appsecret_proof(appsecret, effective_access_token)
         end
 
         http_client.execute(
