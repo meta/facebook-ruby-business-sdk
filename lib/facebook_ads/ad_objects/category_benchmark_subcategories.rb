@@ -20,7 +20,7 @@ module FacebookAds
     has_no_post
     has_no_delete
 
-    has_edge :insights&#x2F;category-benchmark&#x2F;subcategories do |edge|
+    has_edge :genget, path: "insights/category-benchmark/subcategories" do |edge|
       edge.get 'CategoryBenchmarkSubcategoriesGet' do |api|
         api.has_param :category, 'string'
         api.has_param :compare_with, 'string'

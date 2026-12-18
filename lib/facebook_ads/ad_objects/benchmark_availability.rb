@@ -20,7 +20,7 @@ module FacebookAds
     has_no_post
     has_no_delete
 
-    has_edge :insights&#x2F;benchmark-availability do |edge|
+    has_edge :genget, path: "insights/benchmark-availability" do |edge|
       edge.get 'BenchmarkAvailabilityGet' do |api|
         api.has_param :country, 'string'
         api.has_param :entity, 'string'

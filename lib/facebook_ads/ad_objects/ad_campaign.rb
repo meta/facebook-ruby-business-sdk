@@ -20,7 +20,7 @@ module FacebookAds
     has_no_post
     has_no_delete
 
-    has_edge : do |edge|
+    has_edge :genget, path: "" do |edge|
       edge.get 'AdCampaignGet' do |api|
         api.has_param :fields, 'string'
       end

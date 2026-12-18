@@ -20,7 +20,7 @@ module FacebookAds
     has_no_post
     has_no_delete
 
-    has_edge :insights&#x2F;feature-settings&#x2F;list-features do |edge|
+    has_edge :genlistfeatures, path: "insights/feature-settings/list-features" do |edge|
       edge.get 'AdAccountInsightsFeatureSettingsListFeatures' do |api|
         api.has_param :after, 'string'
         api.has_param :before, 'string'
@@ -28,7 +28,7 @@ module FacebookAds
       end
     end
 
-    has_edge :insights&#x2F;feature-settings do |edge|
+    has_edge :genpost, path: "insights/feature-settings" do |edge|
       edge.post 'AdAccountInsightsFeatureSettingsPost'
     end
 

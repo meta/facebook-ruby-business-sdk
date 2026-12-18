@@ -20,7 +20,7 @@ module FacebookAds
     has_no_post
     has_no_delete
 
-    has_edge : do |edge|
+    has_edge :genget, path: "" do |edge|
       edge.get 'ProductCatalogAutomotiveItemGet' do |api|
         api.has_param :display_format, { enum: -> { ProductCatalogAutomotiveItemGet::DISPLAY_FORMAT }}
       end

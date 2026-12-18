@@ -18,7 +18,7 @@ module FacebookAds
         @edge_classes
       end
 
-      def has_edge(name, &block)
+      def has_edge(name, path: name, &block)
         edge_class = Class.new(Edge)
         yield edge_class
 
@@ -32,7 +32,7 @@ module FacebookAds
           @edge_proxies ||= {}
 
           @edge_proxies["#{name}_#{self.class.options_hash(opts)}"] ||= begin
-            edge_class.new(name, self, should_delegate, opts)
+            edge_class.new(path, self, should_delegate, opts)
           end
         end
       end

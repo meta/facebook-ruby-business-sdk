@@ -20,7 +20,7 @@ module FacebookAds
     has_no_post
     has_no_delete
 
-    has_edge :insights&#x2F;category-benchmark&#x2F;countries do |edge|
+    has_edge :genget, path: "insights/category-benchmark/countries" do |edge|
       edge.get 'CategoryBenchmarkCountriesGet' do |api|
         api.has_param :category, 'string'
         api.has_param :compare_with, 'string'

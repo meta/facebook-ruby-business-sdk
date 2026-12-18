@@ -20,7 +20,7 @@ module FacebookAds
     has_no_post
     has_no_delete
 
-    has_edge : do |edge|
+    has_edge :genget, path: "" do |edge|
       edge.get 'AdgroupGet' do |api|
         api.has_param :am_call_tags, 'hash'
         api.has_param :date_preset, { enum: -> { AdgroupGet::DATE_PRESET }}

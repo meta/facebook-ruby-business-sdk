@@ -20,7 +20,7 @@ module FacebookAds
     has_no_post
     has_no_delete
 
-    has_edge : do |edge|
+    has_edge :genput, path: "" do |edge|
       edge.put 'ProductCatalogProfessionalServicesItemPut'
     end
 

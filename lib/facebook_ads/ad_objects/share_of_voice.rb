@@ -20,7 +20,7 @@ module FacebookAds
     has_no_post
     has_no_delete
 
-    has_edge :insights&#x2F;share-of-voice do |edge|
+    has_edge :genget, path: "insights/share-of-voice" do |edge|
       edge.get 'ShareOfVoiceGet' do |api|
         api.has_param :category, 'string'
         api.has_param :compare_with, 'string'

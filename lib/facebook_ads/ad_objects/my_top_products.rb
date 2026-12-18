@@ -20,7 +20,7 @@ module FacebookAds
     has_no_post
     has_no_delete
 
-    has_edge :insights&#x2F;my-top-products do |edge|
+    has_edge :genget, path: "insights/my-top-products" do |edge|
       edge.get 'MyTopProductsGet' do |api|
         api.has_param :category, 'string'
         api.has_param :country, 'string'
