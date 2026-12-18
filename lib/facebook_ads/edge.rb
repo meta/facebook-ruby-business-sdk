@@ -38,7 +38,18 @@ module EdgeHasGet
       self
     end
 
+    # Fetch at most the next page to expose requested Graph summary metadata.
+    def summary
+      fetch_next_page if @summary.nil? && has_next_page?
+      @summary || {}
+    end
+
+    def total_count
+      summary['total_count']
+    end
+
     def reload!
+      @summary = nil
       @collection = Array.new
       self.has_next_page = true
       self.next_page_cursor = nil
@@ -58,6 +69,7 @@ module EdgeHasGet
           collection << obj
         end
 
+        @summary = response['summary'] || @summary || {}
         self.next_page_cursor = response.dig('paging', 'cursors', 'after')
         self.has_next_page = !!response.dig('paging', 'next')
       end
