@@ -22,6 +22,8 @@ module FacebookAds
     ]
 
     METRIC = [
+      "combined_follows",
+      "combined_views",
       "comments",
       "crossposted_views",
       "facebook_views",

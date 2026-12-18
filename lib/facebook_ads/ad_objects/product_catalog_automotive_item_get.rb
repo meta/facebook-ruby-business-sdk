@@ -242,6 +242,7 @@ module FacebookAds
     field :capabilities_disabled_by_user, { list: { enum: -> { CAPABILITIES_DISABLED_BY_USER }} }
     field :capabilities_rendering_catalog_manager, { list: { enum: -> { CAPABILITIES_RENDERING_CATALOG_MANAGER }} }
     field :carfax_dealership_id, 'string'
+    field :catalog_item_overrides, 'object'
     field :channels_to_integrity_status, 'object'
     field :comscore_market_codes, { list: 'string' }
     field :condition, { enum: -> { CONDITION }}
@@ -297,6 +298,7 @@ module FacebookAds
     field :offer_disclaimer, 'string'
     field :offer_disclaimer_url, 'string'
     field :offer_type, { enum: -> { OFFER_TYPE }}
+    field :override_details, 'object'
     field :previous_currency, 'string'
     field :previous_price, 'string'
     field :price, 'string'

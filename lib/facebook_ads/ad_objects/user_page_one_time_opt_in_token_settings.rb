@@ -24,6 +24,7 @@ module FacebookAds
 
     field :creation_timestamp, 'int'
     field :custom_audience_ids, { list: 'string' }
+    field :is_previously_messaged, 'bool'
     field :next_eligible_time, 'int'
     field :next_eligible_time_for_paid_messaging, 'int'
     field :notification_messages_frequency, 'string'

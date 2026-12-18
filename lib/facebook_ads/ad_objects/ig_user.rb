@@ -112,7 +112,7 @@ module FacebookAds
     end
 
     has_edge :business_messaging_feature_status do |edge|
-      edge.post 'IgUser' do |api|
+      edge.post do |api|
         api.has_param :features, { list: 'hash' }
       end
     end

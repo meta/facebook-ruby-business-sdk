@@ -29,6 +29,7 @@ module FacebookAds
       "ATLAS_VIDEO",
       "AUDIO_BROADCAST",
       "AUDIO_COMMENT",
+      "BRAND_PITCH_SUBMISSION",
       "BROADCAST",
       "CANVAS",
       "CMS_MEDIA_MANAGER",

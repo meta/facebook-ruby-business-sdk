@@ -130,6 +130,7 @@ module FacebookAds
       "media_type",
       "mmm",
       "msa_seller_name",
+      "net_new_reach_period_start",
       "overlap_segment",
       "pa_creator_ig_handle",
       "place_page_id",
@@ -269,10 +270,13 @@ module FacebookAds
     field :configurable_audience_overlap_with_conv_exposure_reach, 'string'
     field :configurable_creative_format_performance_adset_count, 'string'
     field :configurable_creative_format_performance_clicks, 'string'
-    field :configurable_creative_format_performance_conversions, 'string'
-    field :configurable_creative_format_performance_converters, 'string'
+    field :configurable_creative_format_performance_conversions, { list: 'AdsActionStats' }
+    field :configurable_creative_format_performance_converters, { list: 'AdsActionStats' }
     field :configurable_creative_format_performance_impressions, 'string'
     field :configurable_creative_format_performance_spend, 'string'
+    field :configurable_net_new_reach, 'string'
+    field :configurable_net_new_reach_fraction, 'string'
+    field :configurable_net_new_reach_returning, 'string'
     field :configurable_placement_ptc_conversions, 'string'
     field :configurable_placement_ptc_converters, 'string'
     field :configurable_placement_ptc_reach, 'string'

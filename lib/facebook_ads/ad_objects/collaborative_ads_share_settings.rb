@@ -15,6 +15,7 @@ module FacebookAds
 
   class CollaborativeAdsShareSettings < AdObject
 
+    field :additional_utm_params, { list: 'hash' }
     field :agency_business, 'Business'
     field :id, 'string'
     field :product_catalog_proxy_id, 'string'

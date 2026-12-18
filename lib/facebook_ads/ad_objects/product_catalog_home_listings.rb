@@ -13,13 +13,24 @@ module FacebookAds
   # on github and we'll fix in our codegen framework. We'll not be able to accept
   # pull request for this class.
 
-  class AdCampaignDelete < AdObject
+  class ProductCatalogHomeListings < AdObject
 
-    field :success, 'bool'
-    has_no_id
+    field :id, 'string'
     has_no_get
     has_no_post
     has_no_delete
+
+    has_edge :home_listings do |edge|
+      edge.get 'ProductCatalogHomeListingsGet' do |api|
+        api.has_param :after, 'string'
+        api.has_param :before, 'string'
+        api.has_param :display_format, { enum: -> { ProductCatalogHomeListingsGet::DISPLAY_FORMAT }}
+        api.has_param :fields, 'string'
+        api.has_param :filter, 'string'
+        api.has_param :limit, 'int'
+        api.has_param :summary, 'bool'
+      end
+    end
 
   end
 end

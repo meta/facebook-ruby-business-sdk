@@ -7,6 +7,6 @@
 # FB:AUTOGEN
 
 module FacebookAds
-  VERSION = '27.0.0'
+  VERSION = '27.0.1'
   API_VERSION = '27.0'
 end

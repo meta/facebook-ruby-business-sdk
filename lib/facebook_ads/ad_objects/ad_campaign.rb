@@ -21,7 +21,9 @@ module FacebookAds
     has_no_delete
 
     has_edge : do |edge|
-      edge.delete 'AdCampaignDelete'
+      edge.get 'AdCampaignGet' do |api|
+        api.has_param :fields, 'string'
+      end
     end
 
   end

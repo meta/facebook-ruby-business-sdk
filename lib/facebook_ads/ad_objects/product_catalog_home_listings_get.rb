@@ -13,21 +13,17 @@ module FacebookAds
   # on github and we'll fix in our codegen framework. We'll not be able to accept
   # pull request for this class.
 
-  class CommerceOrderTransactionDetail < AdObject
+  class ProductCatalogHomeListingsGet < AdObject
+    DISPLAY_FORMAT = [
+      "CAROUSEL_AD",
+      "SHOPS_PDP",
+      "SINGLE_AD",
+    ]
 
-    field :merchant_order_id, 'string'
-    field :net_payment_amount, 'object'
-    field :order_created, 'string'
-    field :order_details, 'CommerceOrder'
-    field :order_id, 'string'
-    field :payout_reference_id, 'string'
-    field :postal_code, 'string'
-    field :processing_fee, 'object'
-    field :state, 'string'
-    field :tax_rate, 'string'
-    field :transaction_date, 'string'
-    field :transaction_type, 'string'
-    field :transfer_id, 'string'
+
+    field :data, { list: 'object' }
+    field :paging, 'object'
+    field :summary, 'object'
     has_no_id
     has_no_get
     has_no_post

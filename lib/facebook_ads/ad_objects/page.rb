@@ -267,8 +267,6 @@ module FacebookAds
 
     SUBSCRIBED_FIELDS = [
       "affiliation",
-      "agent_messages",
-      "agent_questions",
       "attire",
       "awards",
       "bio",
@@ -546,7 +544,7 @@ module FacebookAds
 
     has_edge :ads_eligibility do |edge|
       edge.get 'AdsEligibility' do |api|
-        api.has_param :ads_account_id, 'string'
+        api.has_param :ads_account_id, 'int'
       end
     end
 
@@ -698,30 +696,6 @@ module FacebookAds
       edge.get 'CommerceMerchantSettings'
     end
 
-    has_edge :commerce_orders do |edge|
-      edge.get 'CommerceOrder' do |api|
-        api.has_param :filters, { list: { enum: -> { CommerceOrder::FILTERS }} }
-        api.has_param :state, { list: { enum: -> { CommerceOrder::STATE }} }
-        api.has_param :updated_after, 'datetime'
-        api.has_param :updated_before, 'datetime'
-      end
-    end
-
-    has_edge :commerce_payouts do |edge|
-      edge.get 'CommercePayout' do |api|
-        api.has_param :end_time, 'datetime'
-        api.has_param :start_time, 'datetime'
-      end
-    end
-
-    has_edge :commerce_transactions do |edge|
-      edge.get 'CommerceOrderTransactionDetail' do |api|
-        api.has_param :end_time, 'datetime'
-        api.has_param :payout_reference_id, 'string'
-        api.has_param :start_time, 'datetime'
-      end
-    end
-
     has_edge :conversations do |edge|
       edge.get 'UnifiedThread' do |api|
         api.has_param :folder, 'string'
@@ -792,7 +766,7 @@ module FacebookAds
     end
 
     has_edge :extend_thread_control do |edge|
-      edge.post 'Page' do |api|
+      edge.post do |api|
         api.has_param :duration, 'int'
         api.has_param :recipient, 'object'
       end

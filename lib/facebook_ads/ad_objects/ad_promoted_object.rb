@@ -113,6 +113,7 @@ module FacebookAds
     field :custom_event_type, { enum: -> { CUSTOM_EVENT_TYPE }}
     field :dataset_split_id, 'string'
     field :dataset_split_ids, { list: 'string' }
+    field :dataset_split_specs, { list: 'hash' }
     field :event_id, 'string'
     field :full_funnel_objective, { enum: -> { FULL_FUNNEL_OBJECTIVE }}
     field :fundraiser_campaign_id, 'string'

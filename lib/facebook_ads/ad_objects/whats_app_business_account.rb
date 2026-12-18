@@ -128,6 +128,7 @@ module FacebookAds
     field :primary_funding_id, 'string'
     field :purchase_order_number, 'string'
     field :service_pricing_policy, 'string'
+    field :service_pricing_policy_info, 'object'
     field :status, 'string'
     field :template_auto_archival_enabled, 'bool'
     field :timezone_id, 'string'
@@ -173,21 +174,6 @@ module FacebookAds
         api.has_param :phone_numbers, { list: 'string' }
         api.has_param :start, 'int'
         api.has_param :tiers, { list: 'string' }
-      end
-    end
-
-    has_edge :conversation_analytics do |edge|
-      edge.get do |api|
-        api.has_param :conversation_categories, { list: { enum: %w{AUTHENTICATION AUTHENTICATION_INTERNATIONAL MARKETING MARKETING_LITE SERVICE UTILITY }} }
-        api.has_param :conversation_directions, { list: { enum: %w{BUSINESS_INITIATED UNKNOWN USER_INITIATED }} }
-        api.has_param :conversation_types, { list: { enum: %w{FREE_ENTRY_POINT FREE_TIER REGULAR UNKNOWN }} }
-        api.has_param :country_codes, { list: 'string' }
-        api.has_param :dimensions, { list: { enum: %w{CONVERSATION_CATEGORY CONVERSATION_DIRECTION CONVERSATION_TYPE COUNTRY PHONE UNKNOWN }} }
-        api.has_param :end, 'int'
-        api.has_param :granularity, { enum: %w{DAILY HALF_HOUR MONTHLY }}
-        api.has_param :metric_types, { list: { enum: %w{CONVERSATION COST UNKNOWN }} }
-        api.has_param :phone_numbers, { list: 'string' }
-        api.has_param :start, 'int'
       end
     end
 

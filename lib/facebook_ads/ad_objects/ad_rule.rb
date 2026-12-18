@@ -22,6 +22,7 @@ module FacebookAds
     ]
 
     UI_CREATION_SOURCE = [
+      "ADS_MCP",
       "AM_ACCOUNT_OVERVIEW_RECOMMENDATIONS",
       "AM_ACTIVITY_HISTORY_TABLE",
       "AM_AD_OBJECT_NAME_CARD",

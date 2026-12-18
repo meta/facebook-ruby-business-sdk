@@ -14,6 +14,10 @@ module FacebookAds
   # pull request for this class.
 
   class AdStudy < AdObject
+    EXECUTION_OPTIONS = [
+      "validate_only",
+    ]
+
     TYPE = [
       "BACKEND_AB_TESTING",
       "CONTINUOUS_LIFT_CONFIG",
@@ -47,6 +51,7 @@ module FacebookAds
     field :cells, { list: 'object' }
     field :confidence_level, 'double'
     field :creative_test_config, 'hash'
+    field :execution_options, { list: 'businessad_studies_execution_options_enum_param' }
     field :objectives, { list: 'object' }
     field :viewers, { list: 'int' }
 

@@ -88,7 +88,7 @@ module FacebookAds
 
     has_edge :access_tokens do |edge|
       edge.delete
-      edge.post 'User' do |api|
+      edge.post do |api|
         api.has_param :business_app, 'string'
         api.has_param :page_id, 'string'
         api.has_param :scope, { list: 'string' }
@@ -132,6 +132,7 @@ module FacebookAds
         api.has_param :creative_test_config, 'hash'
         api.has_param :description, 'string'
         api.has_param :end_time, 'int'
+        api.has_param :execution_options, { list: { enum: -> { AdStudy::EXECUTION_OPTIONS }} }
         api.has_param :name, 'string'
         api.has_param :objectives, { list: 'object' }
         api.has_param :observation_end_time, 'int'

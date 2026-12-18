@@ -262,6 +262,7 @@ module FacebookAds
     field :actor_type, { enum: -> { ACTOR_TYPE }}
     field :ad_disclaimer_spec, 'object'
     field :adlabels, { list: 'object' }
+    field :app_experience_spec, 'object'
     field :applink_treatment, { enum: -> { APPLINK_TREATMENT }}
     field :asset_feed_spec, 'object'
     field :authorization_category, { enum: -> { AUTHORIZATION_CATEGORY }}
@@ -293,6 +294,7 @@ module FacebookAds
     field :image_crops, 'object'
     field :image_hash, 'string'
     field :image_url, 'string'
+    field :instagram_actor_id, 'int'
     field :instagram_branded_content, 'object'
     field :instagram_permalink_url, 'string'
     field :instagram_user_id, 'int'
@@ -317,6 +319,7 @@ module FacebookAds
     field :platform_customizations, 'object'
     field :playable_asset_id, 'int'
     field :portrait_customizations, 'object'
+    field :product_data, { list: 'object' }
     field :product_set_id, 'int'
     field :product_suggestion_settings, 'object'
     field :recommender_settings, 'object'
@@ -329,7 +332,7 @@ module FacebookAds
     field :template_url_spec, 'object'
     field :threads_media_id, 'int'
     field :threads_user_id, 'int'
-    field :thumbnail_id, 'int'
+    field :thumbnail_id, 'string'
     field :thumbnail_url, 'string'
     field :title, 'string'
     field :uca_draft_version, 'int'

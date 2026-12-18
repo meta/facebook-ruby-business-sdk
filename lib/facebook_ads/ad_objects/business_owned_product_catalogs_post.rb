@@ -117,6 +117,7 @@ module FacebookAds
     field :external_event_sources, 'object'
     field :fallback_image_url, { list: 'string' }
     field :feed_count, 'int'
+    field :flights, 'object'
     field :has_external_event_source_associated_skip_privacy, 'bool'
     field :has_issues, 'bool'
     field :has_localized_overrides, 'bool'
@@ -125,6 +126,7 @@ module FacebookAds
     field :hotels, 'object'
     field :hpi_count, 'int'
     field :id, 'int'
+    field :internal_catalog_segment_use_cases, { list: 'string' }
     field :is_catalog_segment, 'bool'
     field :is_eligible_for_category_targeting, 'bool'
     field :is_eligible_for_checkout, 'bool'
@@ -146,6 +148,7 @@ module FacebookAds
     field :sub_vertical, 'string'
     field :suggested_conversion_event, { enum: -> { SUGGESTED_CONVERSION_EVENT }}
     field :user_tasks, 'object'
+    field :vehicle_offers, 'object'
     field :vehicles, 'object'
     field :vertical, 'string'
     field :website_onboarding_settings, 'object'

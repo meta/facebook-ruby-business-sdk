@@ -72,14 +72,6 @@ module FacebookAds
       "ZAR",
     ]
 
-    PERMITTED_TASKS = [
-      "AA_ANALYZE",
-      "ADVERTISE",
-      "ANALYZE",
-      "DRAFT",
-      "MANAGE",
-    ]
-
     TASKS = [
       "AA_ANALYZE",
       "ADVERTISE",
@@ -563,7 +555,7 @@ module FacebookAds
         api.has_param :placement_soft_opt_out, 'object'
         api.has_param :promoted_object, 'object'
         api.has_param :rb_prediction_id, 'string'
-        api.has_param :regional_regulated_categories, { list: { enum: %w{0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 24 25 26 27 }} }
+        api.has_param :regional_regulated_categories, { list: { enum: %w{0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 24 25 26 27 28 29 30 }} }
         api.has_param :regional_regulation_identities, 'hash'
         api.has_param :relative_value, 'double'
         api.has_param :rf_prediction_id, 'string'
@@ -705,9 +697,9 @@ module FacebookAds
         api.has_param :business, 'string'
       end
       edge.get 'Business'
-      edge.post 'AdAccount' do |api|
+      edge.post 'Business' do |api|
         api.has_param :business, 'string'
-        api.has_param :permitted_tasks, { list: { enum: -> { AdAccount::PERMITTED_TASKS }} }
+        api.has_param :permitted_tasks, { list: { enum: -> { Business::PERMITTED_TASKS }} }
       end
     end
 

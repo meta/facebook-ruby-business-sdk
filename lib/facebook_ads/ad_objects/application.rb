@@ -227,6 +227,7 @@ module FacebookAds
         api.has_param :advertiser_id, 'string'
         api.has_param :advertiser_tracking_enabled, 'bool'
         api.has_param :anon_id, 'string'
+        api.has_param :anon_id_early_read, 'bool'
         api.has_param :app_user_id, 'string'
         api.has_param :application_tracking_enabled, 'bool'
         api.has_param :attribution, 'string'

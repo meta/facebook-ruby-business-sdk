@@ -37,6 +37,14 @@ module FacebookAds
       "UNTIERED",
     ]
 
+    PERMITTED_TASKS = [
+      "AA_ANALYZE",
+      "ADVERTISE",
+      "ANALYZE",
+      "DRAFT",
+      "MANAGE",
+    ]
+
     TWO_FACTOR_TYPE = [
       "admin_required",
       "all_required",
@@ -67,36 +75,6 @@ module FacebookAds
       "TECHNOLOGY",
       "TELECOM",
       "TRAVEL",
-    ]
-
-    PERMITTED_TASKS = [
-      "ADVERTISE",
-      "ANALYZE",
-      "CREATE_CONTENT",
-      "GLOBAL_STRUCTURE_MANAGEMENT",
-      "MANAGE",
-      "MANAGE_LEADS",
-      "MESSAGING",
-      "MODERATE",
-      "MODERATE_COMMUNITY",
-      "PAGES_MESSAGING",
-      "PAGES_MESSAGING_SUBSCRIPTIONS",
-      "PROFILE_PLUS_ADVERTISE",
-      "PROFILE_PLUS_ANALYZE",
-      "PROFILE_PLUS_CREATE_CONTENT",
-      "PROFILE_PLUS_CREATIVE_MANAGEMENT",
-      "PROFILE_PLUS_CREATOR_MANAGEMENT",
-      "PROFILE_PLUS_FACEBOOK_ACCESS",
-      "PROFILE_PLUS_FULL_CONTROL",
-      "PROFILE_PLUS_GLOBAL_STRUCTURE_MANAGEMENT",
-      "PROFILE_PLUS_MANAGE",
-      "PROFILE_PLUS_MANAGE_LEADS",
-      "PROFILE_PLUS_MESSAGING",
-      "PROFILE_PLUS_MODERATE",
-      "PROFILE_PLUS_MODERATE_DELEGATE_COMMUNITY",
-      "PROFILE_PLUS_REVENUE",
-      "READ_PAGE_MAILBOXES",
-      "VIEW_MONETIZATION_INSIGHTS",
     ]
 
     SURVEY_BUSINESS_TYPE = [
@@ -794,6 +772,8 @@ module FacebookAds
     field :vertical, 'string'
     field :vertical_id, 'int'
     field :whatsapp_business_manager_messaging_limit, { enum: -> { WHATSAPP_BUSINESS_MANAGER_MESSAGING_LIMIT }}
+    field :business, 'string'
+    field :permitted_tasks, { list: { enum: -> { PERMITTED_TASKS }} }
     has_no_delete
 
     has_edge :access_token do |edge|
@@ -842,6 +822,7 @@ module FacebookAds
         api.has_param :creative_test_config, 'hash'
         api.has_param :description, 'string'
         api.has_param :end_time, 'int'
+        api.has_param :execution_options, { list: { enum: -> { AdStudy::EXECUTION_OPTIONS }} }
         api.has_param :name, 'string'
         api.has_param :objectives, { list: 'object' }
         api.has_param :observation_end_time, 'int'
@@ -1060,7 +1041,7 @@ module FacebookAds
       edge.get 'CpasCollaborationRequest' do |api|
         api.has_param :request_role, { enum: -> { CpasCollaborationRequest::REQUEST_ROLE }}
         api.has_param :since, 'datetime'
-        api.has_param :source, { enum: -> { CpasCollaborationRequest::SOURCE }}
+        api.has_param :source, { list: { enum: -> { CpasCollaborationRequest::SOURCE }} }
         api.has_param :status, 'string'
         api.has_param :until, 'datetime'
       end

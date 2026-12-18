@@ -20,6 +20,7 @@ module FacebookAds
     field :app_link, 'string'
     field :application, 'string'
     field :event_id, 'string'
+    field :instagram_profile_cta_destination, 'string'
     field :ios_url, 'string'
     field :land_on_whatsapp_catalog, 'int'
     field :land_on_whatsapp_profile, 'int'

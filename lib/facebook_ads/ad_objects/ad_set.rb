@@ -220,6 +220,9 @@ module FacebookAds
       "25",
       "26",
       "27",
+      "28",
+      "29",
+      "30",
     ]
 
     TUNE_FOR_CATEGORY = [
