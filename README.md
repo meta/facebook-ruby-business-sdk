@@ -12,6 +12,8 @@ The Facebook <a href="https://developers.facebook.com/docs/business-sdk" target=
 
 Business SDK <a href="https://developers.facebook.com/docs/business-sdk/getting-started" target="_blank">Getting Started Guide</a>
 
+See the [Ruby SDK usage notes](DEVELOPER_GUIDE.md) for boot-time eager loading, independent sessions, object identity, and summary metadata.
+
 ## Pre-requisites
 
 ### Ruby Version

@@ -53,6 +53,6 @@ Gem::Specification.new do |s|
   s.add_development_dependency 'rspec', '~> 3.8'
   s.add_development_dependency 'rubocop', '~> 0.71'
 
-  s.files = Dir['LICENSE.txt', 'README.md', 'lib/**/*', 'bin/*']
+  s.files = Dir['LICENSE.txt', 'README.md', 'DEVELOPER_GUIDE.md', 'lib/**/*', 'bin/*']
   s.executables = s.files.grep(%r{^bin/}).map { |f| File.basename(f) }
 end
