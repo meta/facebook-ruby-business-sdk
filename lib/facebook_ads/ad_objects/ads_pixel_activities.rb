@@ -20,16 +20,5 @@ module FacebookAds
     has_no_post
     has_no_delete
 
-    has_edge :activities do |edge|
-      edge.head 'AdsPixelActivitiesHead' do |api|
-        api.has_param :business, 'int'
-        api.has_param :date_format, 'string'
-        api.has_param :end_time, 'string'
-        api.has_param :event_type, { enum: -> { AdsPixelActivitiesHead::EVENT_TYPE }}
-        api.has_param :fields, 'string'
-        api.has_param :start_time, 'string'
-      end
-    end
-
   end
 end
