@@ -17,7 +17,6 @@
 # CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 require 'json'
-require 'ostruct'
 
 require_relative './event'
 require_relative './event_response'
@@ -164,11 +163,11 @@ module FacebookAds
         session = FacebookAds::Session.new(access_token: access_token) if access_token
         ads_pixel = FacebookAds::AdsPixel.get(pixel_id, session)
         response = ads_pixel.events.create(params)
-        json_response_object = JSON.parse(JSON.generate(response), object_class: OpenStruct)
+        json_response_object = JSON.parse(JSON.generate(response))
         FacebookAds::ServerSide::EventResponse.new(
-            events_received: json_response_object.events_received,
-            messages: json_response_object.messages,
-            fbtrace_id: json_response_object.fbtrace_id
+            events_received: json_response_object['events_received'],
+            messages: json_response_object['messages'],
+            fbtrace_id: json_response_object['fbtrace_id']
         )
       end
 
