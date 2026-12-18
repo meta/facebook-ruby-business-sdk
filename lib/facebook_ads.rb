@@ -22,6 +22,15 @@ module FacebookAds
     Session.current_session = original_session
   end
 
+  # Call once during single-threaded boot, before SDK classes are used by workers.
+  # Only loads the AdObject graph; ServerSide dependencies remain lazy.
+  def eager_load!
+    constants(false).sort.each do |name|
+      const_get(name, false) if autoload?(name)
+    end
+    self
+  end
+
   def configure
     @config ||= Config.new
     yield @config if block_given?
