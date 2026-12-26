@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Changed
+- Allow `json` 3.x and `countries` 7.x and 8.x.
+
 ## v27.0.1
 
 ### Changed
